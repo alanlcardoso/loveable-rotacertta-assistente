@@ -1,29 +1,39 @@
 # Welcome to your Lovable project
 
-This project was built with [Lovable](https://lovable.dev).
+# Assistente Financeiro de Viagem com MCP
 
-## Build with Lovable
+Web app em formato de chat integrado à experiência de uma agência de viagens, ajudando o cliente a decidir se uma viagem cabe no orçamento antes de fechar o pacote.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+> **Aviso:** Este projeto é um ambiente de demonstração com **dados financeiros fictícios (Sandbox)**. Nenhuma chave, token ou senha real está versionada neste repositório. A Plaid é usada apenas como laboratório e não representa o Open Finance brasileiro (que em produção exige consentimento e segurança específicos).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Link do App Publicado
+- **Demo no ar:** `COLE_AQUI_A_URL_DO_LOVABLE`
 
-## Development
+## Onde o cliente está e como o assistente ajuda
+- **Contexto:** Cliente navegando em uma agência de viagens no momento da decisão de compra.
+- **O que o assistente responde:** Saldos disponíveis, dívida atual do cartão, viabilidade da viagem e **3 tabelas de padrões de gasto** (por categoria, maiores gastos e recorrências).
+- **De onde vem cada dado:**
+  - **Pluggy (via MCP HTTP):** documentação conceitual sobre Open Finance no Brasil (ex.: o que é um *Item*).
+  - **Plaid Sandbox (via MCP STDIO):** contas, saldos e transações fictícias.
+  - **App Web (Etapa 1):** dados locais mockados seguindo o modelo da Plaid para não expor chaves no frontend.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Fluxo de uma resposta ("Qual é o meu saldo?")
+1. Usuário faz a pergunta no chat.
+2. O modelo identifica a ferramenta necessária no servidor MCP da Plaid.
+3. O servidor consulta `/accounts/balance/get` na API Sandbox.
+4. O JSON retorna `current`, `available`, `limit` e o tipo da conta (`depository` ou `credit`).
+5. **Por que o cartão aparece como dívida?** Na Plaid, o campo `current` de contas do tipo `credit` representa o valor devido na fatura (positivo = dívida).
+6. A IA organiza os números em linguagem simples e sinaliza que são dados de teste.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Como configurar os servidores MCP (Windows)
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+### 1. Pluggy (Streamable HTTP — sem chave)
+No arquivo `mcp_config.json`:
+```json
+{
+  "mcpServers": {
+    "pluggy-docs": {
+      "url": "[https://mcp.pluggy.ai/mcp](https://mcp.pluggy.ai/mcp)"
+    }
+  }
+}
