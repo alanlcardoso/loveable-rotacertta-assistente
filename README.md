@@ -7,7 +7,7 @@ Web app em formato de chat integrado à experiência de uma agência de viagens,
 > **Aviso:** Este projeto é um ambiente de demonstração com **dados financeiros fictícios (Sandbox)**. Nenhuma chave, token ou senha real está versionada neste repositório. A Plaid é usada apenas como laboratório e não representa o Open Finance brasileiro (que em produção exige consentimento e segurança específicos).
 
 ## Link do App Publicado
-- **Demo no ar:** `COLE_AQUI_A_URL_DO_LOVABLE`
+- **Demo no ar:** `[Lovable](https://lovable.dev/projects/0b7da68c-1350-525b-924f-37ff69afd751)`
 
 ## Onde o cliente está e como o assistente ajuda
 - **Contexto:** Cliente navegando em uma agência de viagens no momento da decisão de compra.
