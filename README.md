@@ -37,10 +37,9 @@ No arquivo `mcp_config.json`:
     }
   }
 }
-
+```
 <img width="1133" height="781" alt="image" src="https://github.com/user-attachments/assets/10383c33-afb9-4626-8f5f-2943042e73d5" />
 
 <img width="1138" height="786" alt="image" src="https://github.com/user-attachments/assets/712e99d9-64ed-4954-a2e2-84a0a788e786" />
 
 <img width="1755" height="848" alt="image" src="https://github.com/user-attachments/assets/2e92e6fa-50a1-448f-baa8-99261f6ba009" />
-
